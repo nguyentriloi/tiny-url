@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: tiny-url
+  cassandra:
+    contact-points: ${CASSANDRA_CONTACT_POINTS:127.0.0.1}
+    port: ${CASSANDRA_PORT:9042}
+    local-datacenter: ${CASSANDRA_LOCAL_DATACENTER:datacenter1}
+    keyspace-name: ${CASSANDRA_KEYSPACE:tinyurl}
+    schema-action: CREATE_IF_NOT_EXISTS
+    request:
+      timeout: 10s
+  data:
+    redis:
+      host: ${REDIS_HOST:127.0.0.1}
+      port: ${REDIS_PORT:6379}
+
+zookeeper:
+  url: ${ZOOKEEPER_URL:127.0.0.1:2181}
+  exponential-backoff-retry:
+    base-sleep-time-ms: 1000
+    max-retries: 10
+  counter-path: /tiny-url/id-counter
+  range-size: 10000
+  retry-n-times:
+    n: 10
+    sleep-ms-between-retries: 100
+
+tiny-url:
+  public-base-url: ${TINY_URL_PUBLIC_BASE:http://localhost:8080}
+  cache:
+    ttl-hours: 24
+
+server:
+  port: 8080
